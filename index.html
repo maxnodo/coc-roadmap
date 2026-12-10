@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COC · Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F9FAFB; --card:#FFFFFF; --border:#E5E7EB; --line:#EEF0F2;
+  --ink:#101828; --sub:#344054; --muted:#667085; --faint:#98A2B3;
+  --violet:#6D28D9; --amber:#D97706;
+  --green:#16A34A; --blue:#2563EB; --yellow:#F59E0B; --gray:#98A2B3;
+  --font:"Inter",system-ui,sans-serif; --shadow:0 1px 2px rgba(16,24,40,.05);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.top{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.top-in{max-width:1320px;margin:0 auto;display:flex;align-items:center;gap:22px;padding:12px 24px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
+.logo .m{width:26px;height:26px;border-radius:7px;background:#6D28D9;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}
+.nav{display:flex;gap:2px}
+.nav a{color:var(--sub);font-size:13.5px;font-weight:500;text-decoration:none;padding:7px 13px;border-radius:7px;cursor:pointer}
+.nav a.on{color:var(--ink);font-weight:600;background:var(--bg)}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:8px;padding:7px 12px;color:var(--faint);font-size:13px;min-width:210px;background:#fff}
+.search input{border:0;outline:0;flex:1;font-family:inherit;font-size:13px;color:var(--ink);background:transparent}
+
+.wrap{max-width:1320px;margin:0 auto;padding:26px 24px 64px}
+.boards-label{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+.board{background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);padding:15px 18px;display:flex;align-items:center;gap:12px;max-width:400px}
+.board .bi{width:34px;height:34px;border-radius:8px;background:#EEF2FF;color:#4F46E5;display:grid;place-items:center;font-weight:700;font-size:15px}
+.board .bt{font-weight:700;font-size:14.5px}.board .bn{font-size:12.5px;color:var(--muted);margin-top:1px}
+.board .bc{margin-left:auto;font-size:12px;font-weight:600;color:var(--muted)}
+
+.road-title{display:flex;align-items:baseline;gap:10px;margin:34px 0 4px}
+.road-title h1{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:0}
+.road-title .cnt{color:var(--faint);font-size:14px}
+.filters{display:flex;align-items:center;gap:10px;margin:8px 0 22px;flex-wrap:wrap}
+.finput{display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--faint);font-size:13px;background:#fff;min-width:220px}
+.finput input{border:0;outline:0;flex:1;font-family:inherit;font-size:13px;color:var(--ink);background:transparent}
+.fchip{border:1px solid var(--border);border-radius:8px;padding:7px 12px;font-size:12.5px;font-weight:500;color:var(--sub);background:#fff;cursor:pointer}
+.fchip.on{background:#EEF2FF;color:#4338CA;border-color:#C7D2FE;font-weight:600}
+
+.board-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;align-items:start}
+.col .ch{display:flex;align-items:center;gap:8px;margin-bottom:4px;padding:2px}
+.col .ch .dot{width:8px;height:8px;border-radius:50%}
+.col .ch h2{font-size:13px;font-weight:700;margin:0}
+.col .ch .n{font-size:12px;color:var(--faint);font-weight:500}
+.col .horizon{font-size:11px;color:var(--faint);margin:0 0 12px 16px}
+.item{background:var(--card);border:1px solid var(--border);border-radius:9px;box-shadow:var(--shadow);padding:11px 12px;margin-bottom:8px;display:flex;align-items:flex-start;gap:10px;cursor:pointer;transition:border-color .12s}
+.item:hover{border-color:#C7D2FE}
+.item .pr{font-size:11.5px;font-weight:600;color:var(--faint);min-width:16px;text-align:right;line-height:1.4;font-variant-numeric:tabular-nums}
+.item .bd{flex:1;min-width:0}
+.item .bd .t{font-size:13px;font-weight:600;line-height:1.35}
+.item .bd .meta{display:flex;align-items:center;gap:7px;margin-top:6px;flex-wrap:wrap}
+.tag{font-size:10.5px;font-weight:500;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.est{font-size:10.5px;font-weight:500;color:var(--faint)}
+.ownd{width:7px;height:7px;border-radius:50%}
+.empty{font-size:12px;color:var(--faint);padding:6px 2px;display:none}
+
+/* modal */
+.overlay{position:fixed;inset:0;background:rgba(16,24,40,.45);display:none;align-items:center;justify-content:center;z-index:40;padding:20px}
+.overlay.open{display:flex}
+.modal{background:#fff;border-radius:12px;max-width:480px;width:100%;padding:20px;box-shadow:0 10px 40px rgba(16,24,40,.2)}
+.modal h3{font-size:16px;font-weight:700;margin:0 0 6px;letter-spacing:-.01em}
+.modal .desc{font-size:13.5px;color:var(--sub);line-height:1.55;margin:0 0 16px}
+.modal .facts{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--muted);margin-bottom:18px}
+.modal .facts .f{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:5px 10px}
+.modal .facts .f b{color:var(--ink);font-weight:600}
+.modal .close{display:block;margin-left:auto;border:1px solid var(--border);border-radius:8px;background:#fff;padding:7px 14px;font-size:13px;font-weight:600;color:var(--sub);cursor:pointer}
+
+.legend{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:12px;color:var(--muted);margin-top:28px;border-top:1px solid var(--border);padding-top:16px}
+.legend b{color:var(--sub)}
+.lg{display:inline-flex;align-items:center;gap:5px}
+footer{margin-top:16px;font-size:11.5px;color:var(--faint);text-align:center}
+
+/* changelog */
+.changelog{display:none}
+.changelog.show{display:block}
+.chlog{max-width:640px;margin-top:20px}
+.cl{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.cl .d{min-width:110px;font-size:12.5px;font-weight:600;color:var(--muted);padding-top:2px}
+.cl .c{flex:1}
+.cl .c .t{font-size:14px;font-weight:600}
+.cl .c .s{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.badge{display:inline-block;font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:5px;margin-left:8px}
+.badge.ship{background:#ECFDF5;color:#15803D}
+.badge.done{background:#EEF2FF;color:#4338CA}
+.badge.wip{background:#EFF6FF;color:#1D4ED8}
+
+@media(max-width:1100px){.board-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in">
+  <span class="logo"><span class="m">C</span> COC</span>
+  <nav class="nav"><a class="on" onclick="showView('roadmap')">Roadmap</a><a onclick="showView('changelog')">Changelog</a></nav>
+  <span class="search"><input id="q" placeholder="Buscar…" oninput="render()"></span>
+</div></div>
+
+<div class="wrap" id="v-roadmap">
+  <div class="boards-label">Boards</div>
+  <div class="board"><span class="bi">R</span><span><div class="bt">Roadmap</div><div class="bn">Centro de Operaciones de Campaña</div></span><span class="bc" id="boardCount"></span></div>
+
+  <div class="road-title"><h1>Roadmap</h1><span class="cnt">— del dato a la acción</span></div>
+  <div class="filters">
+    <span class="finput"><input id="q2" placeholder="Filtrar…" oninput="render()"></span>
+    <span class="fchip on" data-f="all" onclick="setFilter(this)">Todos</span>
+    <span class="fchip" data-f="Discursos" onclick="setFilter(this)">Discursos</span>
+    <span class="fchip" data-f="Escucha" onclick="setFilter(this)">Escucha</span>
+    <span class="fchip" data-f="Datos" onclick="setFilter(this)">Datos</span>
+    <span class="fchip" data-f="Rendimiento" onclick="setFilter(this)">Rendimiento</span>
+    <span class="fchip" data-f="Infra" onclick="setFilter(this)">Infra</span>
+    <span class="fchip" data-f="Operación" onclick="setFilter(this)">Operación</span>
+  </div>
+
+  <div class="board-grid" id="board"></div>
+
+  <div class="legend">
+    <b>Nº = prioridad</b> <span class="lg">(1 alta → 5 baja)</span>
+    <span class="lg" style="margin-left:6px"><span class="ownd" style="background:#6D28D9"></span> DSH · DeepSeek</span>
+    <span class="lg"><span class="ownd" style="background:#D97706"></span> Codex</span>
+    <span class="lg"><span class="ownd" style="background:#475569"></span> Tú · decisión</span>
+    <span class="lg" style="margin-left:6px">Estados: <span class="dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#F59E0B"></span> Under Review · <span class="dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#98A2B3"></span> Planned · <span class="dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#2563EB"></span> In Progress · <span class="dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#16A34A"></span> Complete · <span class="dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#7C3AED"></span> Shipped</span>
+  </div>
+  <footer>Powered by COC · se actualiza al publicar cada avance.</footer>
+</div>
+
+<div class="wrap changelog" id="v-changelog">
+  <div class="road-title"><h1>Changelog</h1><span class="cnt">— últimas actualizaciones</span></div>
+  <div class="chlog">
+    <div class="cl"><div class="d">Hoy</div><div class="c"><div class="t">Roadmap interactivo<span class="badge ship">shipped</span></div><div class="s">Tablero público por estado, con filtros, prioridades y detalle por ítem.</div></div></div>
+    <div class="cl"><div class="d">Reciente</div><div class="c"><div class="t">Demo de Discursos sugeridos<span class="badge ship">shipped</span></div><div class="s">Prototipo interactivo publicado (Escucha → Discurso → WhatsApp).</div></div></div>
+    <div class="cl"><div class="d">Reciente</div><div class="c"><div class="t">Discursos sugeridos · Pista A<span class="badge done">complete</span></div><div class="s">Generador con datos demo integrado en Estimaciones, con revisión independiente.</div></div></div>
+    <div class="cl"><div class="d">Reciente</div><div class="c"><div class="t">Rendimiento de Inicio (R1–R4)<span class="badge wip">in progress</span></div><div class="s">Páginas concurrentes y menor payload: −26 % p50 / −35 % p90 en la cadena electoral.</div></div></div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <h3 id="m-title"></h3>
+    <p class="desc" id="m-desc"></p>
+    <div class="facts" id="m-facts"></div>
+    <button class="close" onclick="closeModal()">Cerrar</button>
+  </div>
+</div>
+
+<script>
+const OWN={dsh:['#6D28D9','DSH · DeepSeek'],codex:['#D97706','Codex'],ambos:['#7C3AED','DSH + Codex'],tu:['#475569','Tú']};
+const AREA=['Discursos','Escucha','Datos','Rendimiento','Infra','Operación'];
+const ITEMS=[
+ {id:1,st:'review',t:'Definir etiquetas neutrales de temas',a:'Escucha',o:'codex',pr:1,est:'esta semana',d:'Producto y editorial definen los nombres de los temas y el vocabulario neutro, revisando una muestra real para evitar sesgo.'},
+ {id:2,st:'review',t:'Umbral de discurso (3 medios / 5 artículos)',a:'Discursos',o:'tu',pr:1,est:'validación editorial',d:'Confirmar el mínimo de fuentes independientes para habilitar «Generar discurso» en un tema.'},
+ {id:3,st:'review',t:'4 casos de validación de la Fase 1',a:'Escucha',o:'codex',pr:1,est:'antes de implementar',d:'Subida real, aparición con base cero, cobertura social incompleta y tema sin fuentes para discurso.'},
+ {id:4,st:'progress',t:'Discursos sugeridos a producción',a:'Discursos',o:'dsh',pr:1,est:'1 día',d:'Push QA → CI → verificación → merge a main → deploy en Easypanel. Candidato revisado listo.'},
+ {id:5,st:'progress',t:'Rendimiento de Inicio (R1–R4)',a:'Rendimiento',o:'codex',pr:1,est:'hecho, pendiente merge',d:'Páginas concurrentes y menor transporte; medido −26 % p50 / −35 % p90.'},
+ {id:6,st:'progress',t:'Fix del cron de mapas',a:'Datos',o:'codex',pr:1,est:'1 día',d:'Corregir el SQL de ingesta que falla en España/Galicia por identidad fragmentada de partidos.'},
+ {id:7,st:'progress',t:'Filtros dinámicos de temas (Fase 1)',a:'Escucha',o:'codex',pr:1,est:'1–2 días',d:'Temas con % de variación vs. 7 días previos, estados (nuevo/base baja) y redes aparte.'},
+ {id:8,st:'progress',t:'Fixes de calidad de Escucha',a:'Escucha',o:'codex',pr:2,est:'2–4 días',d:'QueryClient global, causa raíz de la duplicación de peticiones, split del monolito y polling.'},
+ {id:9,st:'progress',t:'MCP de Supabase en DSH',a:'Infra',o:'dsh',pr:2,est:'1 día',d:'Herramientas persistentes de Supabase en DSH (token ya validado; falta montar el bundle).'},
+ {id:10,st:'complete',t:'Discursos Pista A (código + revisión)',a:'Discursos',o:'dsh',pr:1,est:'hecho',d:'Generador demo integrado en Estimaciones; dos revisiones independientes aprobadas.'},
+ {id:11,st:'shipped',t:'Demo interactiva online',a:'Discursos',o:'dsh',pr:1,est:'en producción',d:'Prototipo público del bucle Escucha → Discurso → WhatsApp en GitHub Pages.'},
+ {id:12,st:'shipped',t:'Coordinación DSH ↔ Codex',a:'Operación',o:'dsh',pr:1,est:'entregado',d:'Acuerdo de propiedad de ficheros, contrato de navegación y flujo de 4 roles.'},
+ {id:13,st:'planned',t:'Generación híbrida (plantilla + LLM)',a:'Discursos',o:'ambos',pr:2,est:'1–2 semanas',d:'Redacción natural anclada a datos reales, con ángulos por público.'},
+ {id:14,st:'planned',t:'Botón «Crear discurso» real desde Escucha',a:'Discursos',o:'codex',pr:2,est:'2–3 días',d:'Reemplaza la demo externa: navega al destino con el tema seleccionado.'},
+ {id:15,st:'planned',t:'Persistencia de discursos + RLS',a:'Discursos',o:'codex',pr:2,est:'3–5 días',d:'Tabla de discursos con permisos por rol y estado (borrador → aprobado → publicado).'},
+ {id:16,st:'planned',t:'Distribución por WhatsApp',a:'Discursos',o:'ambos',pr:2,est:'3–5 días',d:'Enviar el discurso al equipo con contexto (tema + candidatura + territorio).'},
+ {id:17,st:'planned',t:'Fuentes regionales + RSSHub',a:'Datos',o:'dsh',pr:3,est:'1 día',d:'Añadir 5 fuentes autonómicas validadas (Euskadi, Valencia, Navarra, Aragón).'},
+ {id:18,st:'planned',t:'Dedupe de copias sindicadas',a:'Datos',o:'codex',pr:3,est:'3–5 días',d:'Evitar duplicados de agencia entre medios para conteos fiables.'},
+ {id:19,st:'planned',t:'Descubrimiento automático de temas',a:'Datos',o:'codex',pr:3,est:'1–2 semanas',d:'Job versionado con co-ocurrencia léxica; temas emergentes con conteo y tendencia.'},
+ {id:20,st:'planned',t:'Texto completo + embeddings',a:'Datos',o:'codex',pr:4,est:'1–2 semanas',d:'Potenciar enrich/embed para búsqueda semántica y agrupación.'},
+ {id:21,st:'planned',t:'Partir el monolito de Escucha',a:'Escucha',o:'codex',pr:4,est:'3–5 días',d:'Extraer el explorador de noticias a un hook + componentes testeables.'},
+ {id:22,st:'planned',t:'Módulos mock → persistencia',a:'Operación',o:'codex',pr:5,est:'2–4 semanas',d:'Ciudadanos, equipos, campañas y logística con datos reales.'},
+ {id:23,st:'planned',t:'Métricas permanentes (sentimiento, alcance)',a:'Escucha',o:'codex',pr:4,est:'1–2 semanas',d:'Métricas persistentes en vez de solo el chat.'},
+ {id:24,st:'planned',t:'Recuperación de acceso self-service',a:'Operación',o:'codex',pr:5,est:'2–3 días',d:'Recuperación de contraseña sin pasar por el administrador.'},
+];
+const COLS=[
+ {k:'review',h:'Under Review',dot:'#F59E0B',horizon:'esta semana'},
+ {k:'planned',h:'Planned',dot:'#98A2B3',horizon:'según prioridad'},
+ {k:'progress',h:'In Progress',dot:'#2563EB',horizon:'ahora'},
+ {k:'complete',h:'Complete',dot:'#16A34A',horizon:'hecho (sin deploy)'},
+ {k:'shipped',h:'Shipped',dot:'#7C3AED',horizon:'en producción'},
+];
+let filterArea='all';
+function itemHTML(i){
+  const own=OWN[i.o];
+  const ownDot = i.o==='ambos' ? '<span class="ownd" style="background:#6D28D9"></span><span class="ownd" style="background:#D97706"></span>' : `<span class="ownd" style="background:${own[0]}" title="${own[1]}"></span>`;
+  const pr = i.st==='complete'||i.st==='shipped' ? '✓' : i.pr;
+  return `<div class="item" onclick="openModal(${i.id})"><span class="pr">${pr}</span><span class="bd"><div class="t">${i.t}</div><div class="meta"><span class="tag">${i.a}</span>${ownDot}<span class="est">${i.est}</span></div></span></div>`;
+}
+function matches(i){
+  const q=(document.getElementById('q').value||document.getElementById('q2').value||'').toLowerCase();
+  const okArea = filterArea==='all' || i.a===filterArea;
+  const okQ = !q || (i.t+' '+i.a+' '+i.d).toLowerCase().includes(q);
+  return okArea && okQ;
+}
+function render(){
+  let total=0;
+  document.getElementById('board').innerHTML = COLS.map(c=>{
+    const items = ITEMS.filter(i=>i.st===c.k && matches(i));
+    total += items.length;
+    const body = items.length ? items.map(itemHTML).join('') : '<div class="empty" style="display:block">Sin ítems</div>';
+    return `<div class="col"><div class="ch"><span class="dot" style="background:${c.dot}"></span><h2>${c.h}</h2><span class="n">${items.length}</span></div><div class="horizon">${c.horizon}</div>${body}</div>`;
+  }).join('');
+  document.getElementById('boardCount').textContent = total+' ítems';
+}
+function setFilter(el){
+  document.querySelectorAll('.fchip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on'); filterArea=el.dataset.f; render();
+}
+function showView(v){
+  document.querySelectorAll('.nav a').forEach(a=>a.classList.remove('on'));
+  document.getElementById('v-roadmap').style.display = v==='roadmap'?'block':'none';
+  document.getElementById('v-changelog').classList.toggle('show', v==='changelog');
+  document.querySelectorAll('.nav a')[v==='roadmap'?0:1].classList.add('on');
+}
+function openModal(id){
+  const i=ITEMS.find(x=>x.id===id); if(!i) return;
+  document.getElementById('m-title').textContent=i.t;
+  document.getElementById('m-desc').textContent=i.d;
+  const own=OWN[i.o];
+  const col=COLS.find(c=>c.k===i.st);
+  document.getElementById('m-facts').innerHTML =
+    `<span class="f"><b>Área</b> · ${i.a}</span><span class="f"><b>Dueño</b> · ${own[1]}</span><span class="f"><b>Estado</b> · ${col.h}</span><span class="f"><b>Estimación</b> · ${i.est}</span><span class="f"><b>Prioridad</b> · ${i.pr}</span>`;
+  document.getElementById('overlay').classList.add('open');
+}
+function closeModal(){document.getElementById('overlay').classList.remove('open');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+render();
+</script>
+</body>
+</html>
