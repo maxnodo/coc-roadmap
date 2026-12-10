@@ -223,9 +223,11 @@ let items=[],votes=[],comments=[],myVotes=new Set(),currentModal=null,filterArea
 function voteCount(id){return votes.filter(v=>v.item_id===String(id)).length;}
 function ownDot(o){const own=OWN[o]||OWN.null;return o==='ambos'?'<span class="ownd" style="background:#6D28D9"></span><span class="ownd" style="background:#D97706"></span>':`<span class="ownd" style="background:${own[0]}" title="${own[1]}"></span>`;}
 function sortItems(a,b){
+  const va=voteCount(a.id), vb=voteCount(b.id);
+  if(va!==vb)return vb-va;                    // más votos primero
   const pa=a.priority==null?99:a.priority, pb=b.priority==null?99:b.priority;
-  if(pa!==pb)return pa-pb;
-  return (a.title||'').localeCompare(b.title||'');
+  if(pa!==pb)return pa-pb;                    // desempate por prioridad
+  return (a.title||'').localeCompare(b.title||''); // luego alfabético
 }
 function itemHTML(i){
   const mine=myVotes.has(String(i.id));
