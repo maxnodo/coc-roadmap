@@ -11,23 +11,25 @@
 :root{
   --bg:#F9FAFB; --card:#FFFFFF; --border:#E5E7EB; --line:#EEF0F2;
   --ink:#101828; --sub:#344054; --muted:#667085; --faint:#98A2B3;
-  --green:#16A34A; --blue:#2563EB; --yellow:#F59E0B; --gray:#98A2B3; --purple:#7C3AED;
+  --green:#16A34A; --blue:#2563EB; --yellow:#F59E0B; --gray:#98A2B3; --purple:#7C3AED; --red:#DC2626;
   --font:"Inter",system-ui,sans-serif; --shadow:0 1px 2px rgba(16,24,40,.05);
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
 .top{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
-.top-in{max-width:1340px;margin:0 auto;display:flex;align-items:center;gap:22px;padding:12px 24px}
+.top-in{max-width:1340px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:12px 24px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
 .logo .m{width:26px;height:26px;border-radius:7px;background:#6D28D9;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}
 .nav{display:flex;gap:2px}
 .nav a{color:var(--sub);font-size:13.5px;font-weight:500;text-decoration:none;padding:7px 13px;border-radius:7px;cursor:pointer}
 .nav a.on{color:var(--ink);font-weight:600;background:var(--bg)}
-.search{margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:8px;padding:7px 12px;color:var(--faint);font-size:13px;min-width:190px;background:#fff}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:8px;padding:7px 12px;color:var(--faint);font-size:13px;min-width:180px;background:#fff}
 .search input{border:0;outline:0;flex:1;font-family:inherit;font-size:13px;color:var(--ink);background:transparent}
 .who{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;white-space:nowrap}
 .who b{color:var(--sub);font-weight:600}
 .who button{border:0;background:none;color:var(--blue);cursor:pointer;font-size:12px;font-weight:500;padding:0}
+.adminbtn{border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--sub);padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.adminbtn.on{background:#EEF2FF;color:#4338CA;border-color:#C7D2FE}
 
 .wrap{max-width:1340px;margin:0 auto;padding:26px 24px 64px}
 .boards-label{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
@@ -69,7 +71,7 @@ body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);-web
 
 .overlay{position:fixed;inset:0;background:rgba(16,24,40,.45);display:none;align-items:center;justify-content:center;z-index:40;padding:20px}
 .overlay.open{display:flex}
-.modal{background:#fff;border-radius:12px;max-width:520px;width:100%;max-height:88vh;overflow:auto;padding:20px;box-shadow:0 10px 40px rgba(16,24,40,.2)}
+.modal{background:#fff;border-radius:12px;max-width:540px;width:100%;max-height:90vh;overflow:auto;padding:20px;box-shadow:0 10px 40px rgba(16,24,40,.2)}
 .modal h3{font-size:16px;font-weight:700;margin:0 0 6px;letter-spacing:-.01em;padding-right:20px}
 .modal .desc{font-size:13.5px;color:var(--sub);line-height:1.55;margin:0 0 14px}
 .modal .facts{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--muted);margin-bottom:16px}
@@ -94,9 +96,23 @@ body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);-web
 .btn{border:0;border-radius:8px;background:#6D28D9;color:#fff;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer}
 .btn:disabled{opacity:.5;cursor:default}
 .btn.ghost{background:#fff;color:var(--sub);border:1px solid var(--border)}
-
+.btn.danger{background:var(--red)}
 .form label{display:block;font-size:12px;font-weight:600;color:var(--sub);margin:12px 0 5px}
 .form textarea{resize:vertical;min-height:70px}
+
+/* admin edit */
+.admin-edit{border:1px solid #C7D2FE;background:#F7F6FF;border-radius:10px;padding:14px;margin-bottom:14px}
+.admin-edit .ae{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#4338CA;margin-bottom:8px}
+.schips{display:flex;flex-wrap:wrap;gap:6px}
+.schip{border:1px solid var(--border);border-radius:8px;padding:6px 11px;font-size:12px;font-weight:600;color:var(--sub);background:#fff;cursor:pointer}
+.schip.on{color:#fff;border-color:transparent}
+.schip[data-k=review].on{background:#F59E0B}
+.schip[data-k=planned].on{background:#98A2B3}
+.schip[data-k=progress].on{background:#2563EB}
+.schip[data-k=complete].on{background:#16A34A}
+.schip[data-k=shipped].on{background:#7C3AED}
+.afields{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-top:6px}
+.afields .full{grid-column:1/-1}
 
 .legend{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:12px;color:var(--muted);margin-top:28px;border-top:1px solid var(--border);padding-top:16px}
 .legend b{color:var(--sub)}
@@ -119,7 +135,8 @@ footer{margin-top:16px;font-size:11.5px;color:var(--faint);text-align:center}
   <span class="logo"><span class="m">C</span> COC</span>
   <nav class="nav"><a class="on" onclick="showView('roadmap')">Roadmap</a><a onclick="showView('changelog')">Changelog</a></nav>
   <span class="search"><input id="q" placeholder="Buscar…" oninput="render()"></span>
-  <span class="who" id="whoBox"><b id="whoName">Invitado</b><button onclick="askName()">cambiar</button></span>
+  <span class="who"><b id="whoName">Invitado</b><button onclick="askName()">cambiar</button></span>
+  <button class="adminbtn" id="adminBtn" onclick="adminToggle()">Admin</button>
 </div></div>
 
 <div class="wrap" id="v-roadmap">
@@ -149,18 +166,17 @@ footer{margin-top:16px;font-size:11.5px;color:var(--faint);text-align:center}
     <span class="lg"><span class="ownd" style="background:#94A3B8"></span> por triar</span>
     <span class="lg" style="margin-left:6px">Estados: <span class="dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#F59E0B"></span> Under Review · <span class="dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#98A2B3"></span> Planned · <span class="dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#2563EB"></span> In Progress · <span class="dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#16A34A"></span> Complete · <span class="dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#7C3AED"></span> Shipped</span>
   </div>
-  <footer>Powered by COC · vota, comenta y propone ideas para priorizar entre el equipo.</footer>
+  <footer>Powered by COC · vota, comenta y propone ideas. Admin: edita estado, etiquetas y elimina.</footer>
 </div>
 
 <div class="wrap changelog" id="v-changelog">
   <div class="road-title"><h1>Changelog</h1><span class="cnt">— últimas actualizaciones</span></div>
   <div class="chlog">
-    <div class="cl"><div class="d">Hoy</div><div class="c"><div class="t">Nueva idea<span class="badge ship">shipped</span></div><div class="s">Cualquiera del equipo puede proponer una tarjeta; aparece en Under Review para triar.</div></div></div>
-    <div class="cl"><div class="d">Hoy</div><div class="c"><div class="t">Votos y comentarios<span class="badge ship">shipped</span></div><div class="s">Sistema de votos (un voto por persona) y comentarios por ítem, de uso interno.</div></div></div>
+    <div class="cl"><div class="d">Hoy</div><div class="c"><div class="t">Usuario admin<span class="badge ship">shipped</span></div><div class="s">Admin con usuario y contraseña (sin Supabase Auth) para cambiar estado, etiquetar, priorizar y eliminar tarjetas.</div></div></div>
+    <div class="cl"><div class="d">Hoy</div><div class="c"><div class="t">Nueva idea<span class="badge ship">shipped</span></div><div class="s">Cualquiera del equipo puede proponer una tarjeta; aparece en Under Review.</div></div></div>
+    <div class="cl"><div class="d">Hoy</div><div class="c"><div class="t">Votos y comentarios<span class="badge ship">shipped</span></div><div class="s">Votos (uno por persona) y comentarios por ítem, de uso interno.</div></div></div>
     <div class="cl"><div class="d">Hoy</div><div class="c"><div class="t">Roadmap interactivo<span class="badge ship">shipped</span></div><div class="s">Tablero por estado, con filtros, prioridades y detalle por ítem.</div></div></div>
     <div class="cl"><div class="d">Reciente</div><div class="c"><div class="t">Demo de Discursos sugeridos<span class="badge ship">shipped</span></div><div class="s">Prototipo interactivo publicado (Escucha → Discurso → WhatsApp).</div></div></div>
-    <div class="cl"><div class="d">Reciente</div><div class="c"><div class="t">Discursos sugeridos · Pista A<span class="badge done">complete</span></div><div class="s">Generador con datos demo integrado en Estimaciones, con revisión independiente.</div></div></div>
-    <div class="cl"><div class="d">Reciente</div><div class="c"><div class="t">Rendimiento de Inicio (R1–R4)<span class="badge wip">in progress</span></div><div class="s">Páginas concurrentes y menor payload: −26 % p50 / −35 % p90 en la cadena electoral.</div></div></div>
   </div>
 </div>
 
@@ -169,6 +185,23 @@ footer{margin-top:16px;font-size:11.5px;color:var(--faint);text-align:center}
   <div class="modal">
     <h3 id="m-title"></h3>
     <p class="desc" id="m-desc"></p>
+
+    <div class="admin-edit" id="adminEdit" style="display:none">
+      <div class="ae">Modo admin · editar</div>
+      <div class="schips" id="statusChips"></div>
+      <div class="afields">
+        <div class="full"><label class="form" style="margin:10px 0 4px">Título</label><input id="e-title"></div>
+        <div><label class="form" style="margin:10px 0 4px">Área</label><select id="e-area"><option>Discursos</option><option>Escucha</option><option>Datos</option><option>Rendimiento</option><option>Infra</option><option>Operación</option></select></div>
+        <div><label class="form" style="margin:10px 0 4px">Dueño</label><select id="e-owner"><option value="">Por triar</option><option value="dsh">DSH</option><option value="codex">Codex</option><option value="ambos">DSH + Codex</option><option value="tu">Tú</option></select></div>
+        <div><label class="form" style="margin:10px 0 4px">Prioridad</label><select id="e-priority"><option value="">Por triar</option><option value="1">P1 · alta</option><option value="2">P2</option><option value="3">P3</option><option value="4">P4</option><option value="5">P5 · baja</option></select></div>
+        <div><label class="form" style="margin:10px 0 4px">Estimación</label><input id="e-estimate" placeholder="Ej. 2 días"></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+        <button class="btn" onclick="saveFields()">Guardar cambios</button>
+        <button class="btn danger" onclick="delItem()">Eliminar tarjeta</button>
+      </div>
+    </div>
+
     <div class="facts" id="m-facts"></div>
     <button class="mvote" id="m-vote" onclick="toggleVote(currentModal)"></button>
     <div class="comments">
@@ -200,10 +233,27 @@ footer{margin-top:16px;font-size:11.5px;color:var(--faint);text-align:center}
   </div>
 </div>
 
+<!-- login admin -->
+<div class="overlay" id="adminOverlay" onclick="if(event.target===this)closeAdmin()">
+  <div class="modal" style="max-width:380px">
+    <h3>Acceso admin</h3>
+    <p class="desc">Entrá con las credenciales de admin para editar estados, etiquetas y eliminar tarjetas.</p>
+    <div class="form">
+      <label>Usuario</label><input id="a-user" placeholder="admin">
+      <label>Contraseña</label><input id="a-pass" type="password" placeholder="••••••••">
+    </div>
+    <div style="display:flex;gap:8px;margin-top:16px;justify-content:flex-end">
+      <button class="btn ghost" onclick="closeAdmin()">Cancelar</button>
+      <button class="btn" onclick="adminLogin()">Entrar</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const SB_URL="https://zgcnzsavpdldlecqdlnq.supabase.co";
 const SB_KEY="sb_publishable_S94g791aEQ8zI1NnHu_tgQ_HavL5e_f";
 function sb(path,opts={}){return fetch(SB_URL+"/rest/v1/"+path,{...opts,headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json",...(opts.headers||{})}});}
+function rpc(fn,params){return fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(params)});}
 function uuid(){return (crypto.randomUUID&&crypto.randomUUID())||('id-'+Math.random().toString(36).slice(2)+Date.now().toString(36));}
 const voterId = localStorage.getItem('coc_voter')||(localStorage.setItem('coc_voter',uuid()),localStorage.getItem('coc_voter'));
 let myName = localStorage.getItem('coc_name')||'';
@@ -219,19 +269,22 @@ const COLS=[
  {k:'shipped',h:'Shipped',dot:'#7C3AED',horizon:'en producción'},
 ];
 let items=[],votes=[],comments=[],myVotes=new Set(),currentModal=null,filterArea='all';
+let isAdmin = !!(localStorage.getItem('coc_admin_user')&&localStorage.getItem('coc_admin_pass'));
+const adminUser=()=>localStorage.getItem('coc_admin_user');
+const adminPass=()=>localStorage.getItem('coc_admin_pass');
 
 function voteCount(id){return votes.filter(v=>v.item_id===String(id)).length;}
 function ownDot(o){const own=OWN[o]||OWN.null;return o==='ambos'?'<span class="ownd" style="background:#6D28D9"></span><span class="ownd" style="background:#D97706"></span>':`<span class="ownd" style="background:${own[0]}" title="${own[1]}"></span>`;}
 function sortItems(a,b){
   const va=voteCount(a.id), vb=voteCount(b.id);
-  if(va!==vb)return vb-va;                    // más votos primero
+  if(va!==vb)return vb-va;
   const pa=a.priority==null?99:a.priority, pb=b.priority==null?99:b.priority;
-  if(pa!==pb)return pa-pb;                    // desempate por prioridad
-  return (a.title||'').localeCompare(b.title||''); // luego alfabético
+  if(pa!==pb)return pa-pb;
+  return (a.title||'').localeCompare(b.title||'');
 }
 function itemHTML(i){
   const mine=myVotes.has(String(i.id));
-  const pr = (i.priority==null)?'—':'P'+i.priority;
+  const pr=(i.priority==null)?'—':'P'+i.priority;
   return `<div class="item" onclick="openModal('${i.id}')">
     <button class="vote${mine?' on':''}" onclick="event.stopPropagation();toggleVote('${i.id}')"><span class="arr">▲</span><span class="n">${voteCount(i.id)}</span></button>
     <span class="bd"><div class="t">${escapeHtml(i.title)}</div><div class="meta"><span class="tag">${escapeHtml(i.area)}</span>${ownDot(i.owner)}<span class="pri">${pr}</span><span class="est">${escapeHtml(i.estimate||'')}</span></div></span>
@@ -265,9 +318,21 @@ function openModal(id){
   document.getElementById('m-desc').textContent=i.description||'Sin descripción.';
   const own=OWN[i.owner]||OWN.null,col=COLS.find(c=>c.k===i.status);
   document.getElementById('m-facts').innerHTML=`<span class="f"><b>Área</b> · ${escapeHtml(i.area)}</span><span class="f"><b>Dueño</b> · ${own[1]}</span><span class="f"><b>Estado</b> · ${col.h}</span><span class="f"><b>Estimación</b> · ${escapeHtml(i.estimate||'—')}</span><span class="f"><b>Prioridad</b> · ${i.priority==null?'por triar':'P'+i.priority}</span>`;
+  renderAdminEdit(i);
   renderVoteButton(id);renderComments(id);
   document.getElementById('c-name').value=myName;
   document.getElementById('overlay').classList.add('open');
+}
+function renderAdminEdit(i){
+  const box=document.getElementById('adminEdit');
+  box.style.display = isAdmin ? 'block' : 'none';
+  if(!isAdmin)return;
+  document.getElementById('statusChips').innerHTML=COLS.map(c=>`<button class="schip${i.status===c.k?' on':''}" data-k="${c.k}" onclick="quickStatus('${i.id}','${c.k}')">${c.h}</button>`).join('');
+  document.getElementById('e-title').value=i.title||'';
+  document.getElementById('e-area').value=i.area||'Discursos';
+  document.getElementById('e-owner').value=i.owner||'';
+  document.getElementById('e-priority').value=i.priority==null?'':String(i.priority);
+  document.getElementById('e-estimate').value=i.estimate||'';
 }
 function renderVoteButton(id){
   const mine=myVotes.has(String(id));
@@ -322,9 +387,49 @@ async function addIdea(){
   await sb('roadmap_items',{method:'POST',body:JSON.stringify({id:uuid(),title:title,area:area,description:desc,status:'review',priority:null,owner:null,author:myName})});
   closeIdea();await loadData();
 }
+
+/* ---- admin ---- */
+function adminToggle(){ if(isAdmin){ if(confirm('¿Cerrar sesión de admin?')){localStorage.removeItem('coc_admin_user');localStorage.removeItem('coc_admin_pass');isAdmin=false;updateAdminUI();} } else { document.getElementById('a-user').value='';document.getElementById('a-pass').value='';document.getElementById('adminOverlay').classList.add('open'); } }
+function closeAdmin(){document.getElementById('adminOverlay').classList.remove('open');}
+function updateAdminUI(){const b=document.getElementById('adminBtn');b.textContent=isAdmin?'Admin ✓':'Admin';b.classList.toggle('on',isAdmin);if(currentModal){const i=items.find(x=>String(x.id)===String(currentModal));if(i)renderAdminEdit(i);}}
+async function adminLogin(){
+  const u=document.getElementById('a-user').value.trim();
+  const p=document.getElementById('a-pass').value.trim();
+  if(!u||!p){alert('Ingresá usuario y contraseña.');return;}
+  const r=await rpc('roadmap_admin_check',{p_user:u,p_pass:p});
+  const ok=r.ok&&((await r.text()).trim()==='true');
+  if(ok){localStorage.setItem('coc_admin_user',u);localStorage.setItem('coc_admin_pass',p);isAdmin=true;closeAdmin();updateAdminUI();}
+  else{alert('Credenciales incorrectas.');}
+}
+async function quickStatus(id,status){
+  const i=items.find(x=>String(x.id)===String(id));
+  const r=await rpc('roadmap_admin_update',{p_item_id:String(id),p_status:status,p_title:i.title,p_area:i.area,p_owner:i.owner,p_priority:i.priority,p_estimate:i.estimate||null,p_user:adminUser(),p_pass:adminPass()});
+  if(r.ok){await loadData();openModal(id);}else{alert('No se pudo mover (¿sesión de admin expirada?).');}
+}
+async function saveFields(){
+  const i=items.find(x=>String(x.id)===String(currentModal));
+  const owner=document.getElementById('e-owner').value;
+  const pr=document.getElementById('e-priority').value;
+  const r=await rpc('roadmap_admin_update',{
+    p_item_id:String(currentModal),p_status:i.status,
+    p_title:document.getElementById('e-title').value.trim()||i.title,
+    p_area:document.getElementById('e-area').value,
+    p_owner:owner===''?null:owner,
+    p_priority:pr===''?null:parseInt(pr),
+    p_estimate:document.getElementById('e-estimate').value.trim()||null,
+    p_user:adminUser(),p_pass:adminPass()});
+  if(r.ok){await loadData();openModal(currentModal);}else{alert('No se pudo guardar (¿sesión de admin expirada?).');}
+}
+async function delItem(){
+  if(!confirm('¿Eliminar esta tarjeta de forma permanente?'))return;
+  const r=await rpc('roadmap_admin_delete',{p_item_id:String(currentModal),p_user:adminUser(),p_pass:adminPass()});
+  if(r.ok){closeModal();await loadData();}else{alert('No se pudo eliminar (¿sesión de admin expirada?).');}
+}
+
 function closeModal(){document.getElementById('overlay').classList.remove('open');currentModal=null;}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeIdea();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeIdea();closeAdmin();}});
 whoLabel();
+updateAdminUI();
 loadData();
 </script>
 </body>
