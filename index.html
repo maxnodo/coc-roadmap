@@ -17,21 +17,21 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
 .top{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
-.top-in{max-width:1320px;margin:0 auto;display:flex;align-items:center;gap:22px;padding:12px 24px}
+.top-in{max-width:1340px;margin:0 auto;display:flex;align-items:center;gap:22px;padding:12px 24px}
 .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
 .logo .m{width:26px;height:26px;border-radius:7px;background:#6D28D9;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}
 .nav{display:flex;gap:2px}
 .nav a{color:var(--sub);font-size:13.5px;font-weight:500;text-decoration:none;padding:7px 13px;border-radius:7px;cursor:pointer}
 .nav a.on{color:var(--ink);font-weight:600;background:var(--bg)}
-.search{margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:8px;padding:7px 12px;color:var(--faint);font-size:13px;min-width:200px;background:#fff}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:8px;padding:7px 12px;color:var(--faint);font-size:13px;min-width:190px;background:#fff}
 .search input{border:0;outline:0;flex:1;font-family:inherit;font-size:13px;color:var(--ink);background:transparent}
 .who{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;white-space:nowrap}
 .who b{color:var(--sub);font-weight:600}
 .who button{border:0;background:none;color:var(--blue);cursor:pointer;font-size:12px;font-weight:500;padding:0}
 
-.wrap{max-width:1320px;margin:0 auto;padding:26px 24px 64px}
+.wrap{max-width:1340px;margin:0 auto;padding:26px 24px 64px}
 .boards-label{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
-.board{background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);padding:15px 18px;display:flex;align-items:center;gap:12px;max-width:400px}
+.board{background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);padding:15px 18px;display:flex;align-items:center;gap:12px;max-width:420px}
 .board .bi{width:34px;height:34px;border-radius:8px;background:#EEF2FF;color:#4F46E5;display:grid;place-items:center;font-weight:700;font-size:15px}
 .board .bt{font-weight:700;font-size:14.5px}.board .bn{font-size:12.5px;color:var(--muted);margin-top:1px}
 .board .bc{margin-left:auto;font-size:12px;font-weight:600;color:var(--muted)}
@@ -40,10 +40,11 @@ body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);-web
 .road-title h1{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:0}
 .road-title .cnt{color:var(--faint);font-size:14px}
 .filters{display:flex;align-items:center;gap:10px;margin:8px 0 22px;flex-wrap:wrap}
-.finput{display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--faint);font-size:13px;background:#fff;min-width:220px}
+.finput{display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--faint);font-size:13px;background:#fff;min-width:200px}
 .finput input{border:0;outline:0;flex:1;font-family:inherit;font-size:13px;color:var(--ink);background:transparent}
 .fchip{border:1px solid var(--border);border-radius:8px;padding:7px 12px;font-size:12.5px;font-weight:500;color:var(--sub);background:#fff;cursor:pointer}
 .fchip.on{background:#EEF2FF;color:#4338CA;border-color:#C7D2FE;font-weight:600}
+.newbtn{margin-left:auto;border:0;border-radius:8px;background:#6D28D9;color:#fff;padding:9px 15px;font-size:13px;font-weight:600;cursor:pointer}
 
 .board-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;align-items:start}
 .col .ch{display:flex;align-items:center;gap:8px;margin-bottom:4px;padding:2px}
@@ -56,8 +57,7 @@ body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);-web
 .vote{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:22px;flex:none;cursor:pointer;border:0;background:none;padding:0}
 .vote .arr{color:var(--faint);font-size:14px;line-height:1}
 .vote .n{font-size:11.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
-.vote.on .arr{color:var(--blue)}
-.vote.on .n{color:var(--blue)}
+.vote.on .arr{color:var(--blue)}.vote.on .n{color:var(--blue)}
 .item .bd{flex:1;min-width:0}
 .item .bd .t{font-size:13px;font-weight:600;line-height:1.35}
 .item .bd .meta{display:flex;align-items:center;gap:7px;margin-top:6px;flex-wrap:wrap}
@@ -87,12 +87,16 @@ body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);-web
 .cm .c .dt{font-size:10.5px;color:var(--faint);margin-left:6px}
 .cm .c .tx{font-size:13px;color:var(--sub);line-height:1.5;margin-top:2px}
 .cform{margin-top:12px}
-.cform input,.cform textarea{width:100%;border:1px solid var(--border);border-radius:8px;padding:8px 11px;font-family:inherit;font-size:13px;color:var(--ink);outline:none;background:#fff}
-.cform input:focus,.cform textarea:focus{border-color:#C7D2FE}
+.cform input,.cform textarea,.form input,.form textarea,.form select{width:100%;border:1px solid var(--border);border-radius:8px;padding:8px 11px;font-family:inherit;font-size:13px;color:var(--ink);outline:none;background:#fff}
+.cform input:focus,.cform textarea:focus,.form input:focus,.form textarea:focus,.form select:focus{border-color:#C7D2FE}
 .cform textarea{resize:vertical;min-height:60px}
 .cform .row{display:flex;gap:8px;margin-bottom:8px}
-.cform .btn{margin-top:8px;border:0;border-radius:8px;background:#6D28D9;color:#fff;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer}
-.cform .btn:disabled{opacity:.5;cursor:default}
+.btn{border:0;border-radius:8px;background:#6D28D9;color:#fff;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:#fff;color:var(--sub);border:1px solid var(--border)}
+
+.form label{display:block;font-size:12px;font-weight:600;color:var(--sub);margin:12px 0 5px}
+.form textarea{resize:vertical;min-height:70px}
 
 .legend{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:12px;color:var(--muted);margin-top:28px;border-top:1px solid var(--border);padding-top:16px}
 .legend b{color:var(--sub)}
@@ -132,6 +136,7 @@ footer{margin-top:16px;font-size:11.5px;color:var(--faint);text-align:center}
     <span class="fchip" data-f="Rendimiento" onclick="setFilter(this)">Rendimiento</span>
     <span class="fchip" data-f="Infra" onclick="setFilter(this)">Infra</span>
     <span class="fchip" data-f="Operación" onclick="setFilter(this)">Operación</span>
+    <button class="newbtn" onclick="openIdea()">＋ Nueva idea</button>
   </div>
 
   <div class="board-grid" id="board"></div>
@@ -141,22 +146,25 @@ footer{margin-top:16px;font-size:11.5px;color:var(--faint);text-align:center}
     <span class="lg" style="margin-left:6px"><span class="ownd" style="background:#6D28D9"></span> DSH</span>
     <span class="lg"><span class="ownd" style="background:#D97706"></span> Codex</span>
     <span class="lg"><span class="ownd" style="background:#475569"></span> Tú</span>
+    <span class="lg"><span class="ownd" style="background:#94A3B8"></span> por triar</span>
     <span class="lg" style="margin-left:6px">Estados: <span class="dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#F59E0B"></span> Under Review · <span class="dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#98A2B3"></span> Planned · <span class="dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#2563EB"></span> In Progress · <span class="dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#16A34A"></span> Complete · <span class="dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#7C3AED"></span> Shipped</span>
   </div>
-  <footer>Powered by COC · vota y comenta para priorizar entre el equipo.</footer>
+  <footer>Powered by COC · vota, comenta y propone ideas para priorizar entre el equipo.</footer>
 </div>
 
 <div class="wrap changelog" id="v-changelog">
   <div class="road-title"><h1>Changelog</h1><span class="cnt">— últimas actualizaciones</span></div>
   <div class="chlog">
+    <div class="cl"><div class="d">Hoy</div><div class="c"><div class="t">Nueva idea<span class="badge ship">shipped</span></div><div class="s">Cualquiera del equipo puede proponer una tarjeta; aparece en Under Review para triar.</div></div></div>
     <div class="cl"><div class="d">Hoy</div><div class="c"><div class="t">Votos y comentarios<span class="badge ship">shipped</span></div><div class="s">Sistema de votos (un voto por persona) y comentarios por ítem, de uso interno.</div></div></div>
-    <div class="cl"><div class="d">Hoy</div><div class="c"><div class="t">Roadmap interactivo<span class="badge ship">shipped</span></div><div class="s">Tablero público por estado, con filtros, prioridades y detalle por ítem.</div></div></div>
+    <div class="cl"><div class="d">Hoy</div><div class="c"><div class="t">Roadmap interactivo<span class="badge ship">shipped</span></div><div class="s">Tablero por estado, con filtros, prioridades y detalle por ítem.</div></div></div>
     <div class="cl"><div class="d">Reciente</div><div class="c"><div class="t">Demo de Discursos sugeridos<span class="badge ship">shipped</span></div><div class="s">Prototipo interactivo publicado (Escucha → Discurso → WhatsApp).</div></div></div>
     <div class="cl"><div class="d">Reciente</div><div class="c"><div class="t">Discursos sugeridos · Pista A<span class="badge done">complete</span></div><div class="s">Generador con datos demo integrado en Estimaciones, con revisión independiente.</div></div></div>
     <div class="cl"><div class="d">Reciente</div><div class="c"><div class="t">Rendimiento de Inicio (R1–R4)<span class="badge wip">in progress</span></div><div class="s">Páginas concurrentes y menor payload: −26 % p50 / −35 % p90 en la cadena electoral.</div></div></div>
   </div>
 </div>
 
+<!-- detalle de ítem -->
 <div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()">
   <div class="modal">
     <h3 id="m-title"></h3>
@@ -171,49 +179,38 @@ footer{margin-top:16px;font-size:11.5px;color:var(--faint);text-align:center}
         <button class="btn" onclick="addComment()">Comentar</button>
       </div>
     </div>
-    <button class="close" style="display:block;margin:16px 0 0 auto;border:1px solid var(--border);border-radius:8px;background:#fff;padding:7px 14px;font-size:13px;font-weight:600;color:var(--sub);cursor:pointer" onclick="closeModal()">Cerrar</button>
+    <button class="btn ghost" style="display:block;margin:16px 0 0 auto" onclick="closeModal()">Cerrar</button>
+  </div>
+</div>
+
+<!-- nueva idea -->
+<div class="overlay" id="ideaOverlay" onclick="if(event.target===this)closeIdea()">
+  <div class="modal">
+    <h3>Nueva idea</h3>
+    <p class="desc">Proponé algo para el roadmap. Entrará en «Under Review» y el equipo lo podrá votar y comentar.</p>
+    <div class="form">
+      <label>Título</label><input id="i-title" placeholder="Ej. Notificaciones de temas en Slack">
+      <label>Área</label><select id="i-area"><option>Discursos</option><option>Escucha</option><option>Datos</option><option>Rendimiento</option><option>Infra</option><option>Operación</option></select>
+      <label>Descripción (opcional)</label><textarea id="i-desc" placeholder="¿Qué resolvería y para quién?"></textarea>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:16px;justify-content:flex-end">
+      <button class="btn ghost" onclick="closeIdea()">Cancelar</button>
+      <button class="btn" onclick="addIdea()">Publicar idea</button>
+    </div>
   </div>
 </div>
 
 <script>
 const SB_URL="https://zgcnzsavpdldlecqdlnq.supabase.co";
 const SB_KEY="sb_publishable_S94g791aEQ8zI1NnHu_tgQ_HavL5e_f";
-function sb(path,opts={}){
-  return fetch(SB_URL+"/rest/v1/"+path,{...opts,headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json",...(opts.headers||{})}});
-}
+function sb(path,opts={}){return fetch(SB_URL+"/rest/v1/"+path,{...opts,headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json",...(opts.headers||{})}});}
 function uuid(){return (crypto.randomUUID&&crypto.randomUUID())||('id-'+Math.random().toString(36).slice(2)+Date.now().toString(36));}
 const voterId = localStorage.getItem('coc_voter')||(localStorage.setItem('coc_voter',uuid()),localStorage.getItem('coc_voter'));
 let myName = localStorage.getItem('coc_name')||'';
-function whoLabel(){document.getElementById('whoName').textContent = myName||'Invitado';}
-function askName(){const n=prompt('¿Cómo te llamás? (para comentarios)',myName); if(n!==null){myName=n.trim(); localStorage.setItem('coc_name',myName); whoLabel(); if(document.getElementById('c-name'))document.getElementById('c-name').value=myName;}}
+function whoLabel(){document.getElementById('whoName').textContent=myName||'Invitado';}
+function askName(){const n=prompt('¿Cómo te llamás? (para comentarios e ideas)',myName);if(n!==null){myName=n.trim();localStorage.setItem('coc_name',myName);whoLabel();const c=document.getElementById('c-name');if(c)c.value=myName;}}
 
-const OWN={dsh:['#6D28D9','DSH · DeepSeek'],codex:['#D97706','Codex'],ambos:['#7C3AED','DSH + Codex'],tu:['#475569','Tú']};
-const ITEMS=[
- {id:1,st:'review',t:'Definir etiquetas neutrales de temas',a:'Escucha',o:'codex',pr:1,est:'esta semana',d:'Producto y editorial definen los nombres de los temas y el vocabulario neutro, revisando una muestra real para evitar sesgo.'},
- {id:2,st:'review',t:'Umbral de discurso (3 medios / 5 artículos)',a:'Discursos',o:'tu',pr:1,est:'validación editorial',d:'Confirmar el mínimo de fuentes independientes para habilitar «Generar discurso» en un tema.'},
- {id:3,st:'review',t:'4 casos de validación de la Fase 1',a:'Escucha',o:'codex',pr:1,est:'antes de implementar',d:'Subida real, aparición con base cero, cobertura social incompleta y tema sin fuentes para discurso.'},
- {id:4,st:'progress',t:'Discursos sugeridos a producción',a:'Discursos',o:'dsh',pr:1,est:'1 día',d:'Push QA → CI → verificación → merge a main → deploy en Easypanel. Candidato revisado listo.'},
- {id:5,st:'progress',t:'Rendimiento de Inicio (R1–R4)',a:'Rendimiento',o:'codex',pr:1,est:'hecho, pendiente merge',d:'Páginas concurrentes y menor transporte; medido −26 % p50 / −35 % p90.'},
- {id:6,st:'progress',t:'Fix del cron de mapas',a:'Datos',o:'codex',pr:1,est:'1 día',d:'Corregir el SQL de ingesta que falla en España/Galicia por identidad fragmentada de partidos.'},
- {id:7,st:'progress',t:'Filtros dinámicos de temas (Fase 1)',a:'Escucha',o:'codex',pr:1,est:'1–2 días',d:'Temas con % de variación vs. 7 días previos, estados (nuevo/base baja) y redes aparte.'},
- {id:8,st:'progress',t:'Fixes de calidad de Escucha',a:'Escucha',o:'codex',pr:2,est:'2–4 días',d:'QueryClient global, causa raíz de la duplicación de peticiones, split del monolito y polling.'},
- {id:9,st:'progress',t:'MCP de Supabase en DSH',a:'Infra',o:'dsh',pr:2,est:'1 día',d:'Herramientas persistentes de Supabase en DSH (token ya validado; falta montar el bundle).'},
- {id:10,st:'complete',t:'Discursos Pista A (código + revisión)',a:'Discursos',o:'dsh',pr:1,est:'hecho',d:'Generador demo integrado en Estimaciones; dos revisiones independientes aprobadas.'},
- {id:11,st:'shipped',t:'Demo interactiva online',a:'Discursos',o:'dsh',pr:1,est:'en producción',d:'Prototipo público del bucle Escucha → Discurso → WhatsApp en GitHub Pages.'},
- {id:12,st:'shipped',t:'Coordinación DSH ↔ Codex',a:'Operación',o:'dsh',pr:1,est:'entregado',d:'Acuerdo de propiedad de ficheros, contrato de navegación y flujo de 4 roles.'},
- {id:13,st:'planned',t:'Generación híbrida (plantilla + LLM)',a:'Discursos',o:'ambos',pr:2,est:'1–2 semanas',d:'Redacción natural anclada a datos reales, con ángulos por público.'},
- {id:14,st:'planned',t:'Botón «Crear discurso» real desde Escucha',a:'Discursos',o:'codex',pr:2,est:'2–3 días',d:'Reemplaza la demo externa: navega al destino con el tema seleccionado.'},
- {id:15,st:'planned',t:'Persistencia de discursos + RLS',a:'Discursos',o:'codex',pr:2,est:'3–5 días',d:'Tabla de discursos con permisos por rol y estado (borrador → aprobado → publicado).'},
- {id:16,st:'planned',t:'Distribución por WhatsApp',a:'Discursos',o:'ambos',pr:2,est:'3–5 días',d:'Enviar el discurso al equipo con contexto (tema + candidatura + territorio).'},
- {id:17,st:'planned',t:'Fuentes regionales + RSSHub',a:'Datos',o:'dsh',pr:3,est:'1 día',d:'Añadir 5 fuentes autonómicas validadas (Euskadi, Valencia, Navarra, Aragón).'},
- {id:18,st:'planned',t:'Dedupe de copias sindicadas',a:'Datos',o:'codex',pr:3,est:'3–5 días',d:'Evitar duplicados de agencia entre medios para conteos fiables.'},
- {id:19,st:'planned',t:'Descubrimiento automático de temas',a:'Datos',o:'codex',pr:3,est:'1–2 semanas',d:'Job versionado con co-ocurrencia léxica; temas emergentes con conteo y tendencia.'},
- {id:20,st:'planned',t:'Texto completo + embeddings',a:'Datos',o:'codex',pr:4,est:'1–2 semanas',d:'Potenciar enrich/embed para búsqueda semántica y agrupación.'},
- {id:21,st:'planned',t:'Partir el monolito de Escucha',a:'Escucha',o:'codex',pr:4,est:'3–5 días',d:'Extraer el explorador de noticias a un hook + componentes testeables.'},
- {id:22,st:'planned',t:'Módulos mock → persistencia',a:'Operación',o:'codex',pr:5,est:'2–4 semanas',d:'Ciudadanos, equipos, campañas y logística con datos reales.'},
- {id:23,st:'planned',t:'Métricas permanentes (sentimiento, alcance)',a:'Escucha',o:'codex',pr:4,est:'1–2 semanas',d:'Métricas persistentes en vez de solo el chat.'},
- {id:24,st:'planned',t:'Recuperación de acceso self-service',a:'Operación',o:'codex',pr:5,est:'2–3 días',d:'Recuperación de contraseña sin pasar por el administrador.'},
-];
+const OWN={dsh:['#6D28D9','DSH'],codex:['#D97706','Codex'],ambos:['#7C3AED','DSH + Codex'],tu:['#475569','Tú'],null:['#94A3B8','por triar']};
 const COLS=[
  {k:'review',h:'Under Review',dot:'#F59E0B',horizon:'esta semana'},
  {k:'planned',h:'Planned',dot:'#98A2B3',horizon:'según prioridad'},
@@ -221,30 +218,34 @@ const COLS=[
  {k:'complete',h:'Complete',dot:'#16A34A',horizon:'hecho (sin deploy)'},
  {k:'shipped',h:'Shipped',dot:'#7C3AED',horizon:'en producción'},
 ];
-let filterArea='all';
-let votes=[],comments=[],myVotes=new Set(),currentModal=null;
+let items=[],votes=[],comments=[],myVotes=new Set(),currentModal=null,filterArea='all';
 
 function voteCount(id){return votes.filter(v=>v.item_id===String(id)).length;}
+function ownDot(o){const own=OWN[o]||OWN.null;return o==='ambos'?'<span class="ownd" style="background:#6D28D9"></span><span class="ownd" style="background:#D97706"></span>':`<span class="ownd" style="background:${own[0]}" title="${own[1]}"></span>`;}
+function sortItems(a,b){
+  const pa=a.priority==null?99:a.priority, pb=b.priority==null?99:b.priority;
+  if(pa!==pb)return pa-pb;
+  return (a.title||'').localeCompare(b.title||'');
+}
 function itemHTML(i){
-  const own=OWN[i.o];
-  const ownDot=i.o==='ambos'?'<span class="ownd" style="background:#6D28D9"></span><span class="ownd" style="background:#D97706"></span>':`<span class="ownd" style="background:${own[0]}" title="${own[1]}"></span>`;
   const mine=myVotes.has(String(i.id));
-  return `<div class="item" onclick="openModal(${i.id})">
-    <button class="vote${mine?' on':''}" onclick="event.stopPropagation();toggleVote(${i.id})"><span class="arr">▲</span><span class="n">${voteCount(i.id)}</span></button>
-    <span class="bd"><div class="t">${i.t}</div><div class="meta"><span class="tag">${i.a}</span>${ownDot}<span class="pri">P${i.pr}</span><span class="est">${i.est}</span></div></span>
+  const pr = (i.priority==null)?'—':'P'+i.priority;
+  return `<div class="item" onclick="openModal('${i.id}')">
+    <button class="vote${mine?' on':''}" onclick="event.stopPropagation();toggleVote('${i.id}')"><span class="arr">▲</span><span class="n">${voteCount(i.id)}</span></button>
+    <span class="bd"><div class="t">${escapeHtml(i.title)}</div><div class="meta"><span class="tag">${escapeHtml(i.area)}</span>${ownDot(i.owner)}<span class="pri">${pr}</span><span class="est">${escapeHtml(i.estimate||'')}</span></div></span>
   </div>`;
 }
 function matches(i){
   const q=(document.getElementById('q').value||document.getElementById('q2').value||'').toLowerCase();
-  return (filterArea==='all'||i.a===filterArea) && (!q||(i.t+' '+i.a+' '+i.d).toLowerCase().includes(q));
+  return (filterArea==='all'||i.area===filterArea)&&(!q||(i.title+' '+(i.area||'')+' '+(i.description||'')).toLowerCase().includes(q));
 }
 function render(){
   let total=0;
   document.getElementById('board').innerHTML=COLS.map(c=>{
-    const items=ITEMS.filter(i=>i.st===c.k&&matches(i));
-    total+=items.length;
-    const body=items.length?items.map(itemHTML).join(''):'<div class="empty" style="display:block">Sin ítems</div>';
-    return `<div class="col"><div class="ch"><span class="dot" style="background:${c.dot}"></span><h2>${c.h}</h2><span class="n">${items.length}</span></div><div class="horizon">${c.horizon}</div>${body}</div>`;
+    const list=items.filter(i=>i.status===c.k&&matches(i)).sort(sortItems);
+    total+=list.length;
+    const body=list.length?list.map(itemHTML).join(''):'<div class="empty" style="display:block">Sin ítems</div>';
+    return `<div class="col"><div class="ch"><span class="dot" style="background:${c.dot}"></span><h2>${c.h}</h2><span class="n">${list.length}</span></div><div class="horizon">${c.horizon}</div>${body}</div>`;
   }).join('');
   document.getElementById('boardCount').textContent=total+' ítems';
 }
@@ -256,13 +257,13 @@ function showView(v){
   document.querySelectorAll('.nav a')[v==='roadmap'?0:1].classList.add('on');
 }
 function openModal(id){
-  const i=ITEMS.find(x=>x.id===id);if(!i)return;
+  const i=items.find(x=>String(x.id)===String(id));if(!i)return;
   currentModal=id;
-  document.getElementById('m-title').textContent=i.t;
-  document.getElementById('m-desc').textContent=i.d;
-  const own=OWN[i.o],col=COLS.find(c=>c.k===i.st);
-  document.getElementById('m-facts').innerHTML=`<span class="f"><b>Área</b> · ${i.a}</span><span class="f"><b>Dueño</b> · ${own[1]}</span><span class="f"><b>Estado</b> · ${col.h}</span><span class="f"><b>Estimación</b> · ${i.est}</span><span class="f"><b>Prioridad</b> · P${i.pr}</span>`;
-  renderVoteButton(id); renderComments(id);
+  document.getElementById('m-title').textContent=i.title;
+  document.getElementById('m-desc').textContent=i.description||'Sin descripción.';
+  const own=OWN[i.owner]||OWN.null,col=COLS.find(c=>c.k===i.status);
+  document.getElementById('m-facts').innerHTML=`<span class="f"><b>Área</b> · ${escapeHtml(i.area)}</span><span class="f"><b>Dueño</b> · ${own[1]}</span><span class="f"><b>Estado</b> · ${col.h}</span><span class="f"><b>Estimación</b> · ${escapeHtml(i.estimate||'—')}</span><span class="f"><b>Prioridad</b> · ${i.priority==null?'por triar':'P'+i.priority}</span>`;
+  renderVoteButton(id);renderComments(id);
   document.getElementById('c-name').value=myName;
   document.getElementById('overlay').classList.add('open');
 }
@@ -280,26 +281,24 @@ function renderComments(id){
     return `<div class="cm"><span class="av">${ini}</span><span class="c"><span class="nm">${escapeHtml(c.name)}</span><span class="dt">${d}</span><div class="tx">${escapeHtml(c.body)}</div></span></div>`;
   }).join(''):'<p style="font-size:12.5px;color:var(--faint);margin:0">Sin comentarios todavía.</p>';
 }
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function escapeHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 async function loadData(){
   try{
-    const [v,c]=await Promise.all([
+    const [it,v,c]=await Promise.all([
+      sb('roadmap_items?select=id,title,area,description,status,priority,owner,estimate,author').then(r=>r.ok?r.json():[]),
       sb('roadmap_votes?select=item_id,voter_id').then(r=>r.ok?r.json():[]),
       sb('roadmap_comments?select=id,item_id,name,body,created_at').then(r=>r.ok?r.json():[]),
     ]);
-    votes=v||[];comments=c||[];
+    items=it||[];votes=v||[];comments=c||[];
     myVotes=new Set(votes.filter(x=>x.voter_id===voterId).map(x=>x.item_id));
-  }catch(e){}
+  }catch(e){console.error(e);}
   render();
 }
 async function toggleVote(id){
-  if(myVotes.has(String(id))){
-    await sb(`roadmap_votes?item_id=eq.${id}&voter_id=eq.${voterId}`,{method:'DELETE'});
-  }else{
-    await sb('roadmap_votes',{method:'POST',body:JSON.stringify({item_id:String(id),voter_id:voterId})});
-  }
+  if(myVotes.has(String(id))){await sb(`roadmap_votes?item_id=eq.${id}&voter_id=eq.${voterId}`,{method:'DELETE'});}
+  else{await sb('roadmap_votes',{method:'POST',body:JSON.stringify({item_id:String(id),voter_id:voterId})});}
   await loadData();
-  if(currentModal===id){renderVoteButton(id);}
+  if(currentModal===id)renderVoteButton(id);
 }
 async function addComment(){
   const name=document.getElementById('c-name').value.trim();
@@ -308,11 +307,21 @@ async function addComment(){
   if(name){myName=name;localStorage.setItem('coc_name',myName);whoLabel();}
   await sb('roadmap_comments',{method:'POST',body:JSON.stringify({item_id:String(currentModal),name:name,body:body})});
   document.getElementById('c-body').value='';
-  await loadData();
-  renderComments(currentModal);
+  await loadData();renderComments(currentModal);
+}
+function openIdea(){document.getElementById('ideaOverlay').classList.add('open');}
+function closeIdea(){document.getElementById('ideaOverlay').classList.remove('open');document.getElementById('i-title').value='';document.getElementById('i-desc').value='';}
+async function addIdea(){
+  const title=document.getElementById('i-title').value.trim();
+  const area=document.getElementById('i-area').value;
+  const desc=document.getElementById('i-desc').value.trim();
+  if(!title){alert('Poné un título.');return;}
+  if(!myName){askName();if(!myName)return;}
+  await sb('roadmap_items',{method:'POST',body:JSON.stringify({id:uuid(),title:title,area:area,description:desc,status:'review',priority:null,owner:null,author:myName})});
+  closeIdea();await loadData();
 }
 function closeModal(){document.getElementById('overlay').classList.remove('open');currentModal=null;}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeIdea();}});
 whoLabel();
 loadData();
 </script>
