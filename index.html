@@ -118,6 +118,19 @@ body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);-web
 .popt{border:1px solid var(--border);border-radius:8px;padding:6px 11px;font-size:12px;font-weight:600;color:var(--sub);background:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .popt.on{background:#EEF2FF;color:#4338CA;border-color:#C7D2FE}
 .popt .od{width:7px;height:7px;border-radius:50%}
+.back{display:inline-block;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;margin-bottom:14px;text-decoration:none}
+.back:hover{color:var(--ink)}
+.dhead h1{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:0 0 8px}
+.ddesc{font-size:14.5px;color:var(--sub);line-height:1.6;margin:0 0 14px;max-width:72ch}
+.dlayout{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start;margin-top:6px}
+.dmain .mvote.big{padding:10px 18px;font-size:14px;margin-bottom:16px}
+.scard{background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);padding:16px}
+.scard h5{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--faint);margin:0 0 12px}
+.scard .r{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.scard .r:last-child{border-bottom:0}
+.scard .r .k{color:var(--muted)}
+.scard .r .v{color:var(--ink);font-weight:600;text-align:right}
+@media(max-width:900px){.dlayout{grid-template-columns:1fr}}
 
 .legend{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:12px;color:var(--muted);margin-top:28px;border-top:1px solid var(--border);padding-top:16px}
 .legend b{color:var(--sub)}
@@ -185,39 +198,44 @@ footer{margin-top:16px;font-size:11.5px;color:var(--faint);text-align:center}
   </div>
 </div>
 
-<!-- detalle de ítem -->
-<div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()">
-  <div class="modal">
-    <h3 id="m-title"></h3>
-    <p class="desc" id="m-desc"></p>
-
-    <div class="admin-edit" id="adminEdit" style="display:none">
-      <div class="ae">Modo admin · editar</div>
-      <div class="schips" id="statusChips"></div>
-      <div class="afields">
-        <div class="full"><div class="flabel">Título</div><input id="e-title"></div>
-        <div><div class="flabel">Área</div><div class="pillgroup" id="e-area"></div></div>
-        <div><div class="flabel">Dueño</div><div class="pillgroup" id="e-owner"></div></div>
-        <div class="full"><div class="flabel">Prioridad</div><div class="pillgroup" id="e-priority"></div></div>
-        <div class="full"><div class="flabel">Estimación</div><input id="e-estimate" placeholder="Ej. 2 días"></div>
-      </div>
-      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
-        <button class="btn" onclick="saveFields()">Guardar cambios</button>
-        <button class="btn danger" onclick="delItem()">Eliminar tarjeta</button>
-      </div>
-    </div>
-
+<!-- página de detalle de ítem -->
+<div class="wrap" id="v-detail" style="display:none">
+  <a class="back" onclick="goBoard()">← Roadmap</a>
+  <div class="dhead">
+    <h1 id="m-title"></h1>
+    <div class="ddesc" id="m-desc"></div>
     <div class="facts" id="m-facts"></div>
-    <button class="mvote" id="m-vote" onclick="toggleVote(currentModal)"></button>
-    <div class="comments">
-      <h4>Comentarios</h4>
-      <div id="m-comments"></div>
-      <div class="cform">
-        <div class="row"><input id="c-name" placeholder="Tu nombre"><input id="c-body" placeholder="Escribe un comentario…"></div>
-        <button class="btn" onclick="addComment()">Comentar</button>
+  </div>
+  <div class="dlayout">
+    <div class="dmain">
+      <button class="mvote big" id="m-vote" onclick="toggleVote(currentModal)"></button>
+      <div class="admin-edit" id="adminEdit" style="display:none">
+        <div class="ae">Modo admin · editar</div>
+        <div class="schips" id="statusChips"></div>
+        <div class="afields">
+          <div class="full"><div class="flabel">Título</div><input id="e-title"></div>
+          <div><div class="flabel">Área</div><div class="pillgroup" id="e-area"></div></div>
+          <div><div class="flabel">Dueño</div><div class="pillgroup" id="e-owner"></div></div>
+          <div class="full"><div class="flabel">Prioridad</div><div class="pillgroup" id="e-priority"></div></div>
+          <div class="full"><div class="flabel">Estimación</div><input id="e-estimate" placeholder="Ej. 2 días"></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+          <button class="btn" onclick="saveFields()">Guardar cambios</button>
+          <button class="btn danger" onclick="delItem()">Eliminar tarjeta</button>
+        </div>
+      </div>
+      <div class="comments">
+        <h4>Comentarios</h4>
+        <div id="m-comments"></div>
+        <div class="cform">
+          <div class="row"><input id="c-name" placeholder="Tu nombre"><input id="c-body" placeholder="Escribe un comentario…"></div>
+          <button class="btn" onclick="addComment()">Comentar</button>
+        </div>
       </div>
     </div>
-    <button class="btn ghost" style="display:block;margin:16px 0 0 auto" onclick="closeModal()">Cerrar</button>
+    <div class="dside">
+      <div class="scard" id="m-side"></div>
+    </div>
   </div>
 </div>
 
@@ -321,23 +339,46 @@ function render(){
   document.getElementById('boardCount').textContent=total+' ítems';
 }
 function setFilter(el){document.querySelectorAll('.fchip').forEach(c=>c.classList.remove('on'));el.classList.add('on');filterArea=el.dataset.f;render();}
-function showView(v){
-  document.querySelectorAll('.nav a').forEach(a=>a.classList.remove('on'));
-  document.getElementById('v-roadmap').style.display=v==='roadmap'?'block':'none';
-  document.getElementById('v-changelog').classList.toggle('show',v==='changelog');
-  document.querySelectorAll('.nav a')[v==='roadmap'?0:1].classList.add('on');
+function showView(v){location.hash = v==='changelog' ? '#/changelog' : '#/';}
+function slugify(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70)||'item';}
+function itemBySlug(slug){return items.find(x=>slugify(x.title)===slug);}
+function openModal(id){const i=items.find(x=>String(x.id)===String(id));if(!i)return;location.hash='#/p/'+slugify(i.title);}
+function goBoard(){location.hash='#/';}
+function setView(which){
+  document.getElementById('v-roadmap').style.display=which==='roadmap'?'block':'none';
+  document.getElementById('v-changelog').style.display=which==='changelog'?'block':'none';
+  document.getElementById('v-detail').style.display=which==='detail'?'block':'none';
+  document.querySelectorAll('.nav a').forEach((a,k)=>a.classList.toggle('on',which==='changelog'?k===1:k===0));
+  window.scrollTo(0,0);
 }
-function openModal(id){
-  const i=items.find(x=>String(x.id)===String(id));if(!i)return;
+function renderDetail(id){
+  const i=items.find(x=>String(x.id)===String(id));if(!i){goBoard();return;}
   currentModal=id;
   document.getElementById('m-title').textContent=i.title;
   document.getElementById('m-desc').textContent=i.description||'Sin descripción.';
   const own=OWN[i.owner]||OWN.null,col=COLS.find(c=>c.k===i.status);
   document.getElementById('m-facts').innerHTML=`<span class="f"><b>Área</b> · ${escapeHtml(i.area)}</span><span class="f"><b>Dueño</b> · ${own[1]}</span><span class="f"><b>Estado</b> · ${col.h}</span><span class="f"><b>Estimación</b> · ${escapeHtml(i.estimate||'—')}</span><span class="f"><b>Prioridad</b> · ${i.priority==null?'por triar':'P'+i.priority}</span>`;
+  document.getElementById('m-side').innerHTML=`<h5>Detalles</h5>
+    <div class="r"><span class="k">Estado</span><span class="v">${col.h}</span></div>
+    <div class="r"><span class="k">Prioridad</span><span class="v">${i.priority==null?'Por triar':'P'+i.priority}</span></div>
+    <div class="r"><span class="k">Dueño</span><span class="v">${own[1]}</span></div>
+    <div class="r"><span class="k">Estimación</span><span class="v">${escapeHtml(i.estimate||'—')}</span></div>
+    <div class="r"><span class="k">Área</span><span class="v">${escapeHtml(i.area)}</span></div>`;
   renderAdminEdit(i);
   renderVoteButton(id);renderComments(id);
   document.getElementById('c-name').value=myName;
-  document.getElementById('overlay').classList.add('open');
+  setView('detail');
+}
+function route(){
+  const h=location.hash||'#/';
+  if(h.startsWith('#/p/')){
+    const i=itemBySlug(decodeURIComponent(h.slice(4)));
+    if(i)renderDetail(i.id);else goBoard();
+  }else if(h==='#/changelog'){
+    setView('changelog');
+  }else{
+    setView('roadmap');
+  }
 }
 function renderAdminEdit(i){
   const box=document.getElementById('adminEdit');
@@ -420,7 +461,7 @@ async function adminLogin(){
 async function quickStatus(id,status){
   const i=items.find(x=>String(x.id)===String(id));
   const r=await rpc('roadmap_admin_update',{p_item_id:String(id),p_status:status,p_title:i.title,p_area:i.area,p_owner:i.owner,p_priority:i.priority,p_estimate:i.estimate||null,p_user:adminUser(),p_pass:adminPass()});
-  if(r.ok){await loadData();openModal(id);}else{alert('No se pudo mover (¿sesión de admin expirada?).');}
+  if(r.ok){await loadData();renderDetail(id);}else{alert('No se pudo mover (¿sesión de admin expirada?).');}
 }
 async function saveFields(){
   const i=items.find(x=>String(x.id)===String(currentModal));
@@ -434,20 +475,20 @@ async function saveFields(){
     p_priority:pr===''?null:parseInt(pr),
     p_estimate:document.getElementById('e-estimate').value.trim()||null,
     p_user:adminUser(),p_pass:adminPass()});
-  if(r.ok){await loadData();openModal(currentModal);}else{alert('No se pudo guardar (¿sesión de admin expirada?).');}
+  if(r.ok){await loadData();renderDetail(currentModal);}else{alert('No se pudo guardar (¿sesión de admin expirada?).');}
 }
 async function delItem(){
   if(!confirm('¿Eliminar esta tarjeta de forma permanente?'))return;
   const r=await rpc('roadmap_admin_delete',{p_item_id:String(currentModal),p_user:adminUser(),p_pass:adminPass()});
-  if(r.ok){closeModal();await loadData();}else{alert('No se pudo eliminar (¿sesión de admin expirada?).');}
+  if(r.ok){goBoard();await loadData();}else{alert('No se pudo eliminar (¿sesión de admin expirada?).');}
 }
 
-function closeModal(){document.getElementById('overlay').classList.remove('open');currentModal=null;}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeIdea();closeAdmin();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeIdea();closeAdmin();if(document.getElementById('v-detail').style.display==='block')goBoard();}});
+window.addEventListener('hashchange',route);
 whoLabel();
 updateAdminUI();
 renderPills('i-area', AREAS.map(a=>({v:a,l:a})), 'Discursos');
-loadData();
+(async()=>{ await loadData(); route(); })();
 </script>
 </body>
 </html>
