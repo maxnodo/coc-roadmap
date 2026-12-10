@@ -113,6 +113,11 @@ body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);-web
 .schip[data-k=shipped].on{background:#7C3AED}
 .afields{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-top:6px}
 .afields .full{grid-column:1/-1}
+.flabel{font-size:12px;font-weight:600;color:var(--sub);margin:12px 0 5px}
+.pillgroup{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.popt{border:1px solid var(--border);border-radius:8px;padding:6px 11px;font-size:12px;font-weight:600;color:var(--sub);background:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.popt.on{background:#EEF2FF;color:#4338CA;border-color:#C7D2FE}
+.popt .od{width:7px;height:7px;border-radius:50%}
 
 .legend{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:12px;color:var(--muted);margin-top:28px;border-top:1px solid var(--border);padding-top:16px}
 .legend b{color:var(--sub)}
@@ -190,11 +195,11 @@ footer{margin-top:16px;font-size:11.5px;color:var(--faint);text-align:center}
       <div class="ae">Modo admin · editar</div>
       <div class="schips" id="statusChips"></div>
       <div class="afields">
-        <div class="full"><label class="form" style="margin:10px 0 4px">Título</label><input id="e-title"></div>
-        <div><label class="form" style="margin:10px 0 4px">Área</label><select id="e-area"><option>Discursos</option><option>Escucha</option><option>Datos</option><option>Rendimiento</option><option>Infra</option><option>Operación</option></select></div>
-        <div><label class="form" style="margin:10px 0 4px">Dueño</label><select id="e-owner"><option value="">Por triar</option><option value="dsh">DSH</option><option value="codex">Codex</option><option value="ambos">DSH + Codex</option><option value="tu">Tú</option></select></div>
-        <div><label class="form" style="margin:10px 0 4px">Prioridad</label><select id="e-priority"><option value="">Por triar</option><option value="1">P1 · alta</option><option value="2">P2</option><option value="3">P3</option><option value="4">P4</option><option value="5">P5 · baja</option></select></div>
-        <div><label class="form" style="margin:10px 0 4px">Estimación</label><input id="e-estimate" placeholder="Ej. 2 días"></div>
+        <div class="full"><div class="flabel">Título</div><input id="e-title"></div>
+        <div><div class="flabel">Área</div><div class="pillgroup" id="e-area"></div></div>
+        <div><div class="flabel">Dueño</div><div class="pillgroup" id="e-owner"></div></div>
+        <div class="full"><div class="flabel">Prioridad</div><div class="pillgroup" id="e-priority"></div></div>
+        <div class="full"><div class="flabel">Estimación</div><input id="e-estimate" placeholder="Ej. 2 días"></div>
       </div>
       <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
         <button class="btn" onclick="saveFields()">Guardar cambios</button>
@@ -223,7 +228,7 @@ footer{margin-top:16px;font-size:11.5px;color:var(--faint);text-align:center}
     <p class="desc">Proponé algo para el roadmap. Entrará en «Under Review» y el equipo lo podrá votar y comentar.</p>
     <div class="form">
       <label>Título</label><input id="i-title" placeholder="Ej. Notificaciones de temas en Slack">
-      <label>Área</label><select id="i-area"><option>Discursos</option><option>Escucha</option><option>Datos</option><option>Rendimiento</option><option>Infra</option><option>Operación</option></select>
+      <label>Área</label><div class="pillgroup" id="i-area"></div>
       <label>Descripción (opcional)</label><textarea id="i-desc" placeholder="¿Qué resolvería y para quién?"></textarea>
     </div>
     <div style="display:flex;gap:8px;margin-top:16px;justify-content:flex-end">
@@ -261,6 +266,17 @@ function whoLabel(){document.getElementById('whoName').textContent=myName||'Invi
 function askName(){const n=prompt('¿Cómo te llamás? (para comentarios e ideas)',myName);if(n!==null){myName=n.trim();localStorage.setItem('coc_name',myName);whoLabel();const c=document.getElementById('c-name');if(c)c.value=myName;}}
 
 const OWN={dsh:['#6D28D9','DSH'],codex:['#D97706','Codex'],ambos:['#7C3AED','DSH + Codex'],tu:['#475569','Tú'],null:['#94A3B8','por triar']};
+const AREAS=['Discursos','Escucha','Datos','Rendimiento','Infra','Operación'];
+const OWNERS=[{v:'',l:'Por triar'},{v:'dsh',l:'DSH',c:'#6D28D9'},{v:'codex',l:'Codex',c:'#D97706'},{v:'ambos',l:'DSH + Codex',c:'#7C3AED'},{v:'tu',l:'Tú',c:'#475569'}];
+const PRIORITIES=[{v:'',l:'Por triar'},{v:'1',l:'P1'},{v:'2',l:'P2'},{v:'3',l:'P3'},{v:'4',l:'P4'},{v:'5',l:'P5'}];
+function renderPills(gid,opts,selected){
+  const el=document.getElementById(gid);el.dataset.v=selected;
+  el.innerHTML=opts.map(o=>`<button type="button" class="popt${o.v===selected?' on':''}" data-v="${o.v}" onclick="pickPill('${gid}','${o.v}')">${o.c?`<span class="od" style="background:${o.c}"></span>`:''}${o.l}</button>`).join('');
+}
+function pickPill(gid,v){
+  const el=document.getElementById(gid);el.dataset.v=v;
+  [...el.children].forEach(c=>c.classList.toggle('on',c.dataset.v===v));
+}
 const COLS=[
  {k:'review',h:'Under Review',dot:'#F59E0B',horizon:'esta semana'},
  {k:'planned',h:'Planned',dot:'#98A2B3',horizon:'según prioridad'},
@@ -329,9 +345,9 @@ function renderAdminEdit(i){
   if(!isAdmin)return;
   document.getElementById('statusChips').innerHTML=COLS.map(c=>`<button class="schip${i.status===c.k?' on':''}" data-k="${c.k}" onclick="quickStatus('${i.id}','${c.k}')">${c.h}</button>`).join('');
   document.getElementById('e-title').value=i.title||'';
-  document.getElementById('e-area').value=i.area||'Discursos';
-  document.getElementById('e-owner').value=i.owner||'';
-  document.getElementById('e-priority').value=i.priority==null?'':String(i.priority);
+  renderPills('e-area', AREAS.map(a=>({v:a,l:a})), i.area||'Discursos');
+  renderPills('e-owner', OWNERS, i.owner||'');
+  renderPills('e-priority', PRIORITIES, i.priority==null?'':String(i.priority));
   document.getElementById('e-estimate').value=i.estimate||'';
 }
 function renderVoteButton(id){
@@ -380,7 +396,7 @@ function openIdea(){document.getElementById('ideaOverlay').classList.add('open')
 function closeIdea(){document.getElementById('ideaOverlay').classList.remove('open');document.getElementById('i-title').value='';document.getElementById('i-desc').value='';}
 async function addIdea(){
   const title=document.getElementById('i-title').value.trim();
-  const area=document.getElementById('i-area').value;
+  const area=document.getElementById('i-area').dataset.v;
   const desc=document.getElementById('i-desc').value.trim();
   if(!title){alert('Poné un título.');return;}
   if(!myName){askName();if(!myName)return;}
@@ -408,12 +424,12 @@ async function quickStatus(id,status){
 }
 async function saveFields(){
   const i=items.find(x=>String(x.id)===String(currentModal));
-  const owner=document.getElementById('e-owner').value;
-  const pr=document.getElementById('e-priority').value;
+  const owner=document.getElementById('e-owner').dataset.v;
+  const pr=document.getElementById('e-priority').dataset.v;
   const r=await rpc('roadmap_admin_update',{
     p_item_id:String(currentModal),p_status:i.status,
     p_title:document.getElementById('e-title').value.trim()||i.title,
-    p_area:document.getElementById('e-area').value,
+    p_area:document.getElementById('e-area').dataset.v,
     p_owner:owner===''?null:owner,
     p_priority:pr===''?null:parseInt(pr),
     p_estimate:document.getElementById('e-estimate').value.trim()||null,
@@ -430,6 +446,7 @@ function closeModal(){document.getElementById('overlay').classList.remove('open'
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeIdea();closeAdmin();}});
 whoLabel();
 updateAdminUI();
+renderPills('i-area', AREAS.map(a=>({v:a,l:a})), 'Discursos');
 loadData();
 </script>
 </body>
