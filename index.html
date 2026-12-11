@@ -146,6 +146,13 @@ footer{margin-top:16px;font-size:11.5px;color:var(--faint);text-align:center}
 .badge{display:inline-block;font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:5px;margin-left:8px}
 .badge.ship{background:#ECFDF5;color:#15803D}.badge.done{background:#EEF2FF;color:#4338CA}.badge.wip{background:#EFF6FF;color:#1D4ED8}
 @media(max-width:1100px){.board-grid{grid-template-columns:repeat(2,1fr)}}
+.toast-wrap{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:120;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.toast{background:#fff;border:1px solid var(--border);border-radius:10px;padding:9px 15px;font-size:13px;font-weight:500;color:var(--ink);box-shadow:0 6px 18px rgba(16,24,40,.14);opacity:0;transform:translateY(8px);transition:opacity .22s,transform .22s;display:flex;align-items:center;gap:9px;max-width:90vw}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast .tdot{width:8px;height:8px;border-radius:50%;flex:none}
+.toast.ok .tdot{background:#16A34A}
+.toast.err .tdot{background:#DC2626}
+.toast.info .tdot{background:#2563EB}
 </style>
 </head>
 <body>
@@ -406,6 +413,15 @@ function renderComments(id){
   }).join(''):'<p style="font-size:12.5px;color:var(--faint);margin:0">Sin comentarios todavía.</p>';
 }
 function escapeHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function showToast(msg,type='ok'){
+  const wrap=document.getElementById('toastWrap');if(!wrap)return;
+  const t=document.createElement('div');
+  t.className='toast '+type;
+  t.innerHTML='<span class="tdot"></span><span>'+escapeHtml(msg)+'</span>';
+  wrap.appendChild(t);
+  requestAnimationFrame(()=>t.classList.add('show'));
+  setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),250);},2600);
+}
 async function loadData(){
   try{
     const [it,v,c]=await Promise.all([
@@ -419,19 +435,22 @@ async function loadData(){
   render();
 }
 async function toggleVote(id){
-  if(myVotes.has(String(id))){await sb(`roadmap_votes?item_id=eq.${id}&voter_id=eq.${voterId}`,{method:'DELETE'});}
-  else{await sb('roadmap_votes',{method:'POST',body:JSON.stringify({item_id:String(id),voter_id:voterId})});}
+  let voted;
+  if(myVotes.has(String(id))){await sb(`roadmap_votes?item_id=eq.${id}&voter_id=eq.${voterId}`,{method:'DELETE'});voted=false;}
+  else{await sb('roadmap_votes',{method:'POST',body:JSON.stringify({item_id:String(id),voter_id:voterId})});voted=true;}
   await loadData();
   if(currentModal===id)renderVoteButton(id);
+  showToast(voted?'Voto registrado':'Voto quitado');
 }
 async function addComment(){
   const name=document.getElementById('c-name').value.trim();
   const body=document.getElementById('c-body').value.trim();
-  if(!name||!body){alert('Escribí tu nombre y el comentario.');return;}
+  if(!name||!body){showToast('Escribí tu nombre y el comentario','err');return;}
   if(name){myName=name;localStorage.setItem('coc_name',myName);whoLabel();}
   await sb('roadmap_comments',{method:'POST',body:JSON.stringify({item_id:String(currentModal),name:name,body:body})});
   document.getElementById('c-body').value='';
   await loadData();renderComments(currentModal);
+  showToast('Comentario publicado');
 }
 function openIdea(){document.getElementById('ideaOverlay').classList.add('open');}
 function closeIdea(){document.getElementById('ideaOverlay').classList.remove('open');document.getElementById('i-title').value='';document.getElementById('i-desc').value='';}
@@ -439,10 +458,11 @@ async function addIdea(){
   const title=document.getElementById('i-title').value.trim();
   const area=document.getElementById('i-area').dataset.v;
   const desc=document.getElementById('i-desc').value.trim();
-  if(!title){alert('Poné un título.');return;}
+  if(!title){showToast('Poné un título','err');return;}
   if(!myName){askName();if(!myName)return;}
   await sb('roadmap_items',{method:'POST',body:JSON.stringify({id:uuid(),title:title,area:area,description:desc,status:'review',priority:null,owner:null,author:myName})});
   closeIdea();await loadData();
+  showToast('Idea publicada en Under Review');
 }
 
 /* ---- admin ---- */
@@ -452,16 +472,16 @@ function updateAdminUI(){const b=document.getElementById('adminBtn');b.textConte
 async function adminLogin(){
   const u=document.getElementById('a-user').value.trim();
   const p=document.getElementById('a-pass').value.trim();
-  if(!u||!p){alert('Ingresá usuario y contraseña.');return;}
+  if(!u||!p){showToast('Ingresá usuario y contraseña','err');return;}
   const r=await rpc('roadmap_admin_check',{p_user:u,p_pass:p});
   const ok=r.ok&&((await r.text()).trim()==='true');
-  if(ok){localStorage.setItem('coc_admin_user',u);localStorage.setItem('coc_admin_pass',p);isAdmin=true;closeAdmin();updateAdminUI();}
-  else{alert('Credenciales incorrectas.');}
+  if(ok){localStorage.setItem('coc_admin_user',u);localStorage.setItem('coc_admin_pass',p);isAdmin=true;closeAdmin();updateAdminUI();showToast('Modo admin activado');}
+  else{showToast('Credenciales incorrectas','err');}
 }
 async function quickStatus(id,status){
   const i=items.find(x=>String(x.id)===String(id));
   const r=await rpc('roadmap_admin_update',{p_item_id:String(id),p_status:status,p_title:i.title,p_area:i.area,p_owner:i.owner,p_priority:i.priority,p_estimate:i.estimate||null,p_user:adminUser(),p_pass:adminPass()});
-  if(r.ok){await loadData();renderDetail(id);}else{alert('No se pudo mover (¿sesión de admin expirada?).');}
+  if(r.ok){await loadData();renderDetail(id);showToast('Movido a '+COLS.find(c=>c.k===status).h);}else{showToast('No se pudo mover (¿sesión de admin expirada?)','err');}
 }
 async function saveFields(){
   const i=items.find(x=>String(x.id)===String(currentModal));
@@ -475,12 +495,12 @@ async function saveFields(){
     p_priority:pr===''?null:parseInt(pr),
     p_estimate:document.getElementById('e-estimate').value.trim()||null,
     p_user:adminUser(),p_pass:adminPass()});
-  if(r.ok){await loadData();renderDetail(currentModal);}else{alert('No se pudo guardar (¿sesión de admin expirada?).');}
+  if(r.ok){await loadData();renderDetail(currentModal);showToast('Cambios guardados');}else{showToast('No se pudo guardar (¿sesión de admin expirada?)','err');}
 }
 async function delItem(){
   if(!confirm('¿Eliminar esta tarjeta de forma permanente?'))return;
   const r=await rpc('roadmap_admin_delete',{p_item_id:String(currentModal),p_user:adminUser(),p_pass:adminPass()});
-  if(r.ok){goBoard();await loadData();}else{alert('No se pudo eliminar (¿sesión de admin expirada?).');}
+  if(r.ok){goBoard();await loadData();showToast('Tarjeta eliminada');}else{showToast('No se pudo eliminar (¿sesión de admin expirada?)','err');}
 }
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeIdea();closeAdmin();if(document.getElementById('v-detail').style.display==='block')goBoard();}});
@@ -490,5 +510,6 @@ updateAdminUI();
 renderPills('i-area', AREAS.map(a=>({v:a,l:a})), 'Discursos');
 (async()=>{ await loadData(); route(); })();
 </script>
+<div class="toast-wrap" id="toastWrap"></div>
 </body>
 </html>
